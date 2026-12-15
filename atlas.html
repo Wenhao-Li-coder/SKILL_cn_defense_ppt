@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中文开题答辩 · 版式图谱</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#172a41;background:#f2f5f9;--blue:#094fb4;--border:#dbe3ee}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:white;border-bottom:1px solid var(--border)}
+.head,main{width:min(1450px,96%);margin:auto}
+.head,.row,.params,.tools,.switches{display:flex;align-items:center;gap:12px}
+.head,.row{justify-content:space-between}
+.head{padding:17px 4px}
+.head strong{border-left:5px solid var(--blue);padding-left:12px;font-size:18px;letter-spacing:.03em}
+.head span,.sub{font-size:13px;color:#546980}
+main{display:grid;grid-template-columns:186px minmax(0,1fr) 248px;align-items:start;gap:22px;padding:24px 0 28px}
+button,select{font:inherit;color:inherit;background:white;border:1px solid var(--border);border-radius:6px;cursor:pointer;padding:6px 10px}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid #94b7e4;outline-offset:-2px}
+button:focus-visible,select:focus-visible{outline-color:var(--blue)}
+nav,aside{background:white;border-radius:10px;border:1px solid var(--border);overflow:hidden}
+nav{padding:8px}
+nav button{width:100%;display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;padding:6px 11px;text-align:left;border:0}
+nav small{display:block;margin:12px 9px 6px;font-size:12px;color:#60758c;font-weight:600}
+nav button b{font:600 13px ui-monospace,monospace;color:#6481a6;width:12px}
+nav .active{background:#094fb4;color:white}
+nav .active b{color:#fff}
+.row{margin:1px 0 13px;flex-wrap:wrap}
+h1{font-size:24px;margin:0;letter-spacing:.01em}
+h1 b{font-family:ui-monospace,monospace;color:var(--blue);margin-right:12px}
+.tools,.switches{font-size:13px;gap:7px;flex-wrap:wrap}
+.tools label{white-space:nowrap;display:flex;align-items:center;gap:3px}
+[hidden]{display:none!important}
+#stage{display:block;width:100%;background:white;box-shadow:0 2px 9px #182b4315;aspect-ratio:16/9}
+#stage text{user-select:none;pointer-events:none}
+#stage g[data-i]{cursor:pointer}
+#stage .hover{stroke:#2b8cfa;stroke-width:2;stroke-dasharray:5 4;pointer-events:none;fill:#3893f40c}
+#stage .focus{stroke:#039382;stroke-width:2.1;stroke-dasharray:6 4;pointer-events:none;fill:none}
+.caption{margin:16px 0 0;line-height:1.7;font-size:15px}
+#pages{color:var(--blue);font-size:13px;font-weight:600;display:inline-block;margin-right:12px}
+.tip{font-size:13px;line-height:1.75;color:#5c7087;margin:12px 0}
+aside{font-size:13px}
+.info{padding:16px}
+h2{font-size:15px;margin:0}
+#picked{display:block;font-size:19px;font-weight:650;margin:12px 0 10px;line-height:1.5;word-break:break-word}
+.params{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.param{border:1px solid var(--border);border-radius:5px;padding:7px 10px}
+.param small{display:block;font-size:11px;color:#5c7087;margin-bottom:3px}
+.param strong{font:600 16px ui-monospace,monospace}
+.spec{line-height:1.7;margin-top:11px;font-size:13px;color:#3c526a;overflow-wrap:anywhere}
+.chip{display:inline-block;width:11px;height:11px;vertical-align:baseline;border:1px solid #0002;border-radius:2px;margin:0 5px 0 2px}
+hr{border:0;border-top:1px solid var(--border);margin:0}
+#layers{overflow:auto;max-height:303px;padding:0 8px 9px;scrollbar-width:thin}
+#layers button{padding:6px 8px;display:flex;gap:8px;border:0;align-items:center;width:100%;text-align:left}
+#layers button.active{background:#e8f2ff;color:var(--blue);font-weight:600}
+#layers span{font:12px ui-monospace,monospace;color:#7389a0}
+.listtitle{padding:13px 16px 11px;color:#425c77;display:flex;justify-content:space-between}
+#prev,#next{font-size:15px;line-height:18px}
+#previous{flex-wrap:wrap;margin-top:15px}
+#previous .sub{margin-right:auto}
+#choose{max-width:100%}
+@media(max-width:1100px){main{grid-template-columns:159px minmax(0,1fr) 211px;gap:13px}nav button{font-size:13px;padding:6px 8px}.head,main{width:97%}.info{padding:13px}.row{gap:6px}h1{font-size:21px}}
+@media(max-width:910px){main{grid-template-columns:minmax(0,1fr) 216px}nav{display:none}#choose{display:block!important}.head,main{width:94%}main{padding-top:16px}#previous .sub{font-size:12px}}
+@media(max-width:660px){main{display:flex;flex-direction:column}.head span{display:none}article,aside{width:100%}.params{grid-template-columns:repeat(4,1fr)}#layers{max-height:220px}.tip{margin-bottom:0}.param{padding:6px}.param strong{font-size:14px}.head strong{font-size:16px}.caption{font-size:14px}h1{font-size:19px}#previous{gap:6px}.spec{font-size:14px}.head{padding:12px 0}}
+</style>
+<header><div class="head"><strong>中文开题答辩 · 版式图谱</strong><span>17 种版式　/　16∶9　/　规范化参考尺寸</span><select id="choose" style="display:none" aria-label="选择版式"></select></div></header>
+<main>
+<nav aria-label="全部版式"></nav>
+<article>
+<div class="row"><h1></h1><div class="tools"><select id="tasks" aria-label="研究项数"><option value="3">三项研究</option><option value="2">两项研究</option></select><select id="chapter" aria-label="当前章节"></select><select id="lines" aria-label="章名行数"><option value="1">单行章名</option><option value="2">双行章名</option></select><label><input id="grid" type="checkbox">网格</label></div></div>
+<svg id="stage" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="版面结构示意图"></svg>
+<div id="previous" class="switches"><span class="sub" id="dimensions"></span><button id="prev" aria-label="上一种版式">← 上一版</button><button id="next" aria-label="下一种版式">下一版 →</button></div>
+<p class="caption"><span id="pages"></span><span id="note"></span></p>
+<p class="tip">点选区域或图层，查看位置、字级与用色。坐标从画布左上角起算，网格间距为 30 pt。字体栏显示目标设置，预览字形取决于设备字体。浅蓝虚线框代表证据图片的容纳范围。图中文字说明区域用途，实际排版请使用本次答辩的材料。</p>
+</article>
+<aside>
+<div class="info"><div class="row"><h2>区域参数</h2><select id="unit" aria-label="坐标单位"><option value="pt">pt</option><option value="cm">cm</option><option value="px">px</option></select></div><div id="picked" aria-live="polite"></div><div class="params"></div><div class="spec"></div></div>
+<hr><div class="listtitle"><strong>页面图层</strong><span id="count"></span></div><div id="layers"></div>
+</aside>
+</main>
+<script id="blueprints" type="application/json">{"canvas":[960,540],"unit":"pt","fontUnit":"pt","note":"规范化布局。box 为左、上、宽、高。按顺序叠放，图片和表格槽中的字仅为区域名称。","styles":{"blue":{"fill":"#094FB4"},"gold":{"fill":"#FFC000"},"white":{"fill":"#FFFFFF"},"sky":{"fill":"#D7E9FA","font":"微软雅黑","pt":17,"bold":false,"color":"#304A80"},"photo":{"fill":"#EAF2FB","font":"微软雅黑","pt":17,"bold":true,"color":"#285780","stroke":"#93B2D2","line":1,"dash":true},"table":{"fill":"#F2F5F9","font":"微软雅黑","pt":16,"bold":true,"color":"#304A80","stroke":"#96AABD","line":1},"stroke":{"stroke":"#4472C4","line":1.25},"org":{"font":"微软雅黑","pt":22,"bold":true,"color":"#094FB4"},"mark":{"font":"微软雅黑","pt":13,"bold":true,"color":"#FFFFFF","stroke":"#FFFFFF","line":1.2},"seal":{"fill":"#FFFFFF","font":"微软雅黑","pt":20,"bold":true,"color":"#094FB4","stroke":"#094FB4","line":1.5},"kicker":{"font":"华文新魏","pt":32,"bold":false,"color":"#000000"},"cover":{"fill":"#094FB4","font":"楷体","pt":44,"bold":true,"color":"#FFFFFF"},"person":{"font":"微软雅黑","pt":20,"bold":true,"color":"#094FB4","leading":1.5},"tocOverlay":{"fill":"#0C49B7","font":"微软雅黑","pt":17,"bold":false,"color":"#FFFFFF","opacityStops":[[0,1],[0.3,0.62],[0.9823,0.98]]},"tocFilm":{"fill":"#FFFFFF","opacity":0.55},"tocZh":{"font":"微软雅黑","pt":66,"bold":true,"color":"#FFFFFF"},"tocEn":{"font":"Arial","pt":18,"bold":false,"color":"#FFFFFF"},"tocFrame":{"stroke":"#D9D7DA","line":0.75},"tocBase":{"fill":"#2257AE"},"tocPart":{"font":"微软雅黑 Light","pt":24,"bold":false,"color":"#2257AE","numberFont":"Bahnschrift Light","numberBold":true,"leading":1.5},"tocText":{"font":"微软雅黑","pt":16,"bold":false,"color":"#404040","leading":1.25,"align":"left"},"chapPhoto":{"fill":"#0C49B7","font":"微软雅黑","pt":17,"bold":false,"color":"#FFFFFF","opacity":0.82},"diamond":{"fill":"#0C49B7","stroke":"#FFFFFF","line":15.25},"chapNumber":{"font":"Arial Black","pt":88,"bold":true,"color":"#FFFFFF"},"chapTitle":{"font":"微软雅黑","pt":54,"bold":true,"color":"#0C49B7"},"chapLine":{"fill":"#0C49B7"},"writing":{"font":"楷体","pt":14,"bold":false,"color":"#094FB4"},"finish":{"font":"楷体","pt":48,"bold":true,"color":"#094FB4"},"date":{"font":"Times New Roman","pt":18,"bold":true,"color":"#094FB4"},"dateLine":{"fill":"#4472C4"},"faded":{"fill":"#FFFFFF","opacity":0.5},"nav":{"fill":"#F2F2F2","font":"微软雅黑","pt":18,"bold":false,"color":"#AFABAB"},"current":{"fill":"#094FB4","font":"微软雅黑","pt":18,"bold":true,"color":"#FFFFFF"},"vertical":{"fill":"#4472C4","font":"微软雅黑","pt":18,"bold":true,"color":"#FFFFFF"},"lead":{"font":"微软雅黑","pt":20,"bold":true,"color":"#4335A7","align":"left"},"copy":{"font":"微软雅黑","pt":18,"bold":false,"color":"#000000","leading":1.5,"align":"left"},"short":{"font":"微软雅黑","pt":18,"bold":false,"color":"#000000","align":"left"},"cond":{"font":"微软雅黑","pt":16,"bold":false,"color":"#000000","align":"left","after":12},"caption":{"fill":"#F2F2F2","font":"微软雅黑","pt":15,"bold":true,"color":"#384D81"},"bar":{"fill":"#C00000","font":"微软雅黑","pt":24,"bold":true,"color":"#FFFFFF","align":"left","leftInset":14.2,"bullet":"□","leading":1.25,"shadow":{"dy":3,"blur":4,"opacity":0.4}},"barSmall":{"fill":"#C00000","font":"微软雅黑","pt":23,"bold":true,"color":"#FFFFFF","align":"left","leftInset":14.2,"bullet":"□","leading":1.25,"shadow":{"dy":3,"blur":4,"opacity":0.4}},"issue":{"fill":"#FFFFFF","stroke":"#ED7D31","line":1.25,"dash":true,"radius":43},"tag":{"fill":"#FFF2CC","font":"微软雅黑","pt":20,"bold":true,"color":"#ED7D31","stroke":"#ED7D31","line":1.25},"action":{"fill":"#C00000","font":"微软雅黑","pt":20,"bold":true,"color":"#FFFFFF"},"down":{"fill":"#C9C9C9"},"timeline":{"fill":"#DDF3DE","font":"微软雅黑","pt":15,"bold":true,"color":"#263F38"},"axisTitle":{"font":"微软雅黑","pt":27,"bold":true,"color":"#000000"},"axisCaption":{"font":"微软雅黑","pt":17,"bold":true,"color":"#CA7107"},"head0":{"fill":"#4335A7","font":"微软雅黑","pt":18,"bold":true,"color":"#FFFFFF","gradient":["#7286D3","#4335A7"]},"dash0":{"stroke":"#4335A7","line":1.5,"dash":true},"stage0":{"fill":"#DEEBF7","font":"微软雅黑","pt":15,"bold":true,"color":"#000000"},"head1":{"fill":"#1183CB","font":"微软雅黑","pt":18,"bold":true,"color":"#FFFFFF","gradient":["#80C4E9","#1183CB"]},"dash1":{"stroke":"#1183CB","line":1.5,"dash":true},"stage1":{"fill":"#70BBE5","font":"微软雅黑","pt":15,"bold":true,"color":"#000000"},"head2":{"fill":"#FF6215","font":"微软雅黑","pt":18,"bold":true,"color":"#FFFFFF","gradient":["#FC5A02","#FF6215"]},"dash2":{"stroke":"#FF6215","line":1.5,"dash":true},"stage2":{"fill":"#FC5A03","font":"微软雅黑","pt":15,"bold":true,"color":"#000000"},"review":{"font":"楷体","pt":18,"bold":false,"color":"#000000","align":"left","bullet":"◆","hanging":22.5},"toprow":{"fill":"#E7EEFF","font":"微软雅黑","pt":14,"bold":true,"color":"#000000","stroke":"#304A80","line":1},"th":{"fill":"#304A80","font":"微软雅黑","pt":16,"bold":false,"color":"#FFFFFF"},"thTime":{"fill":"#304A80","font":"微软雅黑","pt":14,"bold":false,"color":"#FFFFFF"},"question":{"fill":"#FFDA78","font":"微软雅黑","pt":14,"bold":true,"color":"#000000","radius":12},"verb":{"fill":"#003285","font":"微软雅黑","pt":14,"bold":true,"color":"#FFFFFF","radius":7},"task":{"fill":"#E7EEFF","font":"微软雅黑","pt":14,"bold":true,"color":"#000000"},"taskFrame":{"stroke":"#5B9BD5","line":1.25,"dash":true},"strategy":{"fill":"#235589","font":"微软雅黑","pt":14,"bold":false,"color":"#FFFFFF","gradient":["#91AAC4","#235589"],"radius":7},"phase":{"fill":"#DEEBF7","font":"微软雅黑","pt":14,"bold":true,"color":"#000000","stroke":"#5B9BD5","line":0.7,"radius":8},"link1":{"fill":"#FC5A03","font":"微软雅黑","pt":20,"bold":true,"color":"#FFFFFF","radius":10},"link2":{"fill":"#FBE5D6","font":"微软雅黑","pt":18,"bold":true,"color":"#000000","radius":10},"go":{"fill":"#FF7E3E"},"later":{"fill":"#537EE7"},"explain":{"font":"宋体","pt":16,"bold":false,"color":"#000000","latin":"Times New Roman","leading":1.5,"align":"left"},"detail":{"fill":"#F6F8FB","font":"宋体","pt":16,"bold":false,"color":"#000000","latin":"Times New Roman","leading":1,"align":"left"},"takeaway":{"fill":"#FFFFFF","font":"微软雅黑","pt":28,"bold":true,"color":"#C00000","tracking":0.38,"shadow":{"dy":0,"blur":5,"opacity":0.4,"scale":1.02}}},"layouts":{"A":{"title":"封面","pages":"01","section":0,"note":"从背景照片、蓝色题带读到白色身份区。题名按蓝带露出的区域居中。","focus":"完整研究题名","parts":[{"role":"校园照片","style":"sky","box":[0,0,960,297],"shape":"image","fit":"cover","labelY":0.73},
+{"role":"校徽与校名","style":"org","box":[365,20,230,80]},
+{"role":"年份与答辩类型","style":"kicker","box":[265,104,430,37]},
+{"role":"完整研究题名","style":"cover","box":[0,297,960,109.8]},
+{"role":"汇报人／指导教师","style":"person","box":[4,429.5,952,70],"lines":["汇报人","指导教师"]},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]}]},"B":{"title":"目录","pages":"02","section":0,"note":"左图约占四成。右侧分开排列序号和短章名，六条底线等长。","focus":"目录大字","parts":[{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"竖幅校园图","style":"sky","box":[0,0,386,540],"shape":"image","fit":"cover","text":""},
+{"role":"蓝色渐变蒙版","style":"tocOverlay","box":[0,0,386,540],"text":""},
+{"role":"上下开口白框","style":"white","box":[100,125,200,253],"shape":"brackets"},
+{"role":"半透明横带","style":"tocFilm","box":[28,195,345,94]},
+{"role":"目录大字","style":"tocZh","box":[110,198,181,95],"text":"目录"},
+{"role":"英文短线","style":"white","box":[125,300,150,1.3]},
+{"role":"英文小字","style":"tocEn","box":[118,305,164,32],"text":"CONTENTS"},
+{"role":"单位标志","style":"org","box":[778,19,163,60]},
+{"role":"第1行边框","style":"tocFrame","box":[467,87.5,349,53.6]},
+{"role":"Part 01","style":"tocPart","box":[473,91.5,134,45]},
+{"role":"研究背景","style":"tocText","box":[612,91.5,198,45]},
+{"role":"第1行底线","style":"tocBase","box":[467,139.5,349,1.75]},
+{"role":"第2行边框","style":"tocFrame","box":[467,153.5,349,53.6]},
+{"role":"Part 02","style":"tocPart","box":[473,157.5,134,45]},
+{"role":"研究现状","style":"tocText","box":[612,157.5,198,45]},
+{"role":"第2行底线","style":"tocBase","box":[467,205.5,349,1.75]},
+{"role":"第3行边框","style":"tocFrame","box":[467,219.5,349,53.6]},
+{"role":"Part 03","style":"tocPart","box":[473,223.5,134,45]},
+{"role":"研究路线","style":"tocText","box":[612,223.5,198,45]},
+{"role":"第3行底线","style":"tocBase","box":[467,271.5,349,1.75]},
+{"role":"第4行边框","style":"tocFrame","box":[467,285.5,349,53.6]},
+{"role":"Part 04","style":"tocPart","box":[473,289.5,134,45]},
+{"role":"第一项研究","style":"tocText","box":[612,289.5,198,45]},
+{"role":"第4行底线","style":"tocBase","box":[467,337.5,349,1.75]},
+{"role":"第5行边框","style":"tocFrame","box":[467,351.5,349,53.6]},
+{"role":"Part 05","style":"tocPart","box":[473,355.5,134,45]},
+{"role":"第二项研究","style":"tocText","box":[612,355.5,198,45]},
+{"role":"第5行底线","style":"tocBase","box":[467,403.5,349,1.75]},
+{"role":"第6行边框","style":"tocFrame","box":[467,417.5,349,53.6]},
+{"role":"Part 06","style":"tocPart","box":[473,421.5,134,45]},
+{"role":"第三项研究","style":"tocText","box":[612,421.5,198,45]},
+{"role":"第6行底线","style":"tocBase","box":[467,469.5,349,1.75]},
+{"role":"可选题字","style":"writing","box":[790,478,160,48]}]},"C":{"title":"分节页","pages":"03、06、09、11、15、18","section":0,"note":"上图覆盖蓝色蒙版，菱形跨越图文交界。选择标题行数可查看下划线位置。","focus":"章号","parts":[{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"横幅校园图","style":"sky","box":[0,0,960,241.7],"shape":"image","fit":"cover","text":""},
+{"role":"蓝色蒙版","style":"chapPhoto","box":[0,0,960,241.7],"text":"校园横图","labelY":0.28},
+{"role":"白边菱形","style":"diamond","box":[379.2,145.3,201.7,199.2],"shape":"diamond"},
+{"role":"章号","style":"chapNumber","box":[413,182,134,126],"text":"01"},
+{"role":"章名","style":"chapTitle","box":[100,338,760,73],"text":"研究背景","twoBox":[100,337,760,136],"twoLines":["研究对象与","关键方法"]},
+{"role":"章名下划线","style":"chapLine","box":[293,412,374,2.25],"shape":"rule","twoBox":[293,483,374,2.25]},
+{"role":"可选题字","style":"writing","box":[30,502,202,30]}]},"D":{"title":"背景对照","pages":"04","section":1,"note":"先给两条价值判断，下方并置场景和可比样本，保持图注基线一致。","focus":"说明框","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[65.3,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"说明框","style":"stroke","box":[68,66,858,178]},
+{"role":"主题竖签","style":"vertical","box":[39,65,36.4,179],"lines":["研","究","对","象"]},
+{"role":"对象特征","style":"lead","box":[94,83,125,44],"text":"□ 对象特征"},
+{"role":"适用场景与条件","style":"copy","box":[227,83,680,44]},
+{"role":"研究意义","style":"lead","box":[94,152,125,44],"text":"□ 研究意义"},
+{"role":"具体价值与依据","style":"copy","box":[227,152,680,44]},
+{"role":"场景或原理图","style":"photo","box":[8,264,401,260],"shape":"image","fit":"contain"},
+{"role":"对照样本","style":"photo","box":[429,303,247,188],"shape":"image","fit":"contain"},
+{"role":"对照条件","style":"caption","box":[479,463,147,28]},
+{"role":"目标样本","style":"photo","box":[690,303,247,188],"shape":"image","fit":"contain"},
+{"role":"观察差异","style":"caption","box":[740,463,147,28]}]},"E":{"title":"并列问题","pages":"05","section":1,"note":"每栏从上到下呈现一个问题、一件证据、一个后果。三栏共用一条题带。","focus":"后果一","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[65.3,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"需要解释的共同问题","style":"barSmall","box":[31.4,66.4,898.1,55.1]},
+{"role":"问题框一","style":"issue","box":[47,157,282,264]},
+{"role":"问题一","style":"tag","box":[77,137,222,36]},
+{"role":"样本 1","style":"photo","box":[79,191,106,106],"shape":"image","fit":"contain"},
+{"role":"样本 2","style":"photo","box":[190,191,106,106],"shape":"image","fit":"contain"},
+{"role":"样本 3","style":"photo","box":[79,302,106,106],"shape":"image","fit":"contain"},
+{"role":"样本 4","style":"photo","box":[190,302,106,106],"shape":"image","fit":"contain"},
+{"role":"指向后果一","style":"down","box":[164,437,48,26],"shape":"down"},
+{"role":"后果一","style":"action","box":[68,468,240,32]},
+{"role":"问题框二","style":"issue","box":[339,157,282,264]},
+{"role":"问题二","style":"tag","box":[369,137,222,36]},
+{"role":"条件甲","style":"photo","box":[368,203,105,101],"shape":"image","fit":"contain"},
+{"role":"条件乙","style":"photo","box":[481,291,109,106],"shape":"image","fit":"contain"},
+{"role":"指向后果二","style":"down","box":[456,437,48,26],"shape":"down"},
+{"role":"后果二","style":"action","box":[360,468,240,32]},
+{"role":"问题框三","style":"issue","box":[631,157,282,264]},
+{"role":"问题三","style":"tag","box":[661,137,222,36]},
+{"role":"局部对照","style":"photo","box":[643,226,258,125],"shape":"image","fit":"contain"},
+{"role":"指向后果三","style":"down","box":[748,437,48,26],"shape":"down"},
+{"role":"后果三","style":"action","box":[652,468,240,32]}]},"F":{"title":"发展历程","pages":"07","section":2,"note":"先交代演进过程，再按相同维度比较各阶段。过渡线不能压住正文。","focus":"阶段一","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[206.8,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"时间轴与关键节点","style":"timeline","box":[65,72,605,73]},
+{"role":"轴题","style":"axisTitle","box":[703,77,191,47],"text":"发展历程"},
+{"role":"轴副标","style":"axisCaption","box":[716,127,143,31],"text":"时间轴"},
+{"role":"阶段标签1","style":"stage0","box":[284,146,128,35],"text":"阶段一"},
+{"role":"阶段标签2","style":"stage1","box":[412,146,128,35],"text":"阶段二"},
+{"role":"阶段标签3","style":"stage2","box":[540,146,128,35],"text":"阶段三"},
+{"role":"比较框一","style":"dash0","box":[8,246,308,273]},
+{"role":"阶段一","style":"head0","box":[8,213.5,308,43]},
+{"role":"方法特征 一","style":"review","box":[22,269,280,70],"text":"方法特征"},
+{"role":"主要优势 一","style":"review","box":[22,349,280,70],"text":"主要优势"},
+{"role":"已知局限 一","style":"review","box":[22,429,280,70],"text":"已知局限"},
+{"role":"比较框二","style":"dash1","box":[327,246,308,273]},
+{"role":"阶段二","style":"head1","box":[327,213.5,308,43]},
+{"role":"方法特征 二","style":"review","box":[341,269,280,70],"text":"方法特征"},
+{"role":"主要优势 二","style":"review","box":[341,349,280,70],"text":"主要优势"},
+{"role":"已知局限 二","style":"review","box":[341,429,280,70],"text":"已知局限"},
+{"role":"比较框三","style":"dash2","box":[646,246,306,273]},
+{"role":"阶段三","style":"head2","box":[646,213.5,306,43]},
+{"role":"方法特征 三","style":"review","box":[660,269,278,70],"text":"方法特征"},
+{"role":"主要优势 三","style":"review","box":[660,349,278,70],"text":"主要优势"},
+{"role":"已知局限 三","style":"review","box":[660,429,278,70],"text":"已知局限"}]},"G":{"title":"分支比较","pages":"08","section":2,"note":"沿用上一页的时间轴，放大一个阶段，三栏用同一种分支色。","focus":"分支一","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[206.8,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"时间轴与关键节点","style":"timeline","box":[65,72,605,73]},
+{"role":"轴题","style":"axisTitle","box":[703,77,191,47],"text":"研究现状"},
+{"role":"轴副标","style":"axisCaption","box":[716,127,143,31],"text":"时间轴"},
+{"role":"阶段标签1","style":"stage0","box":[284,146,128,35],"text":"阶段一"},
+{"role":"阶段标签2","style":"stage1","box":[412,146,128,35],"text":"阶段二"},
+{"role":"阶段标签3","style":"stage2","box":[540,146,128,35],"text":"阶段三"},
+{"role":"比较框一","style":"dash2","box":[12,246,308,273]},
+{"role":"分支一","style":"head2","box":[12,213.5,308,43]},
+{"role":"适用范围 一","style":"review","box":[26,269,280,70],"text":"适用范围"},
+{"role":"已有依据 一","style":"review","box":[26,349,280,70],"text":"已有依据"},
+{"role":"研究边界 一","style":"review","box":[26,429,280,70],"text":"研究边界"},
+{"role":"比较框二","style":"dash2","box":[352,246,253,273]},
+{"role":"分支二","style":"head2","box":[352,213.5,253,43]},
+{"role":"适用范围 二","style":"review","box":[366,269,225,70],"text":"适用范围"},
+{"role":"已有依据 二","style":"review","box":[366,349,225,70],"text":"已有依据"},
+{"role":"研究边界 二","style":"review","box":[366,429,225,70],"text":"研究边界"},
+{"role":"比较框三","style":"dash2","box":[642,246,307,273]},
+{"role":"分支三","style":"head2","box":[642,213.5,307,43]},
+{"role":"适用范围 三","style":"review","box":[656,269,279,70],"text":"适用范围"},
+{"role":"已有依据 三","style":"review","box":[656,349,279,70],"text":"已有依据"},
+{"role":"研究边界 三","style":"review","box":[656,429,279,70],"text":"研究边界"}]},"H":{"title":"研究路线","pages":"10","section":3,"note":"横读问题和解法，纵读任务之间的关系。最右列的箭头只在各项有依赖时保留。","focus":"研究内容与关键策略","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[348.3,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"引入章","style":"toprow","box":[23,112,904,24]},
+{"role":"问题与解法","style":"th","box":[25,139,172,25.5]},
+{"role":"研究内容与关键策略","style":"th","box":[202,139,497,25.5]},
+{"role":"进度","style":"thTime","box":[704,139,94,25.5]},
+{"role":"章节关系","style":"th","box":[802,139,125,25.5]},
+{"role":"问题一","style":"question","box":[25,179,104,68]},
+{"role":"解法箭头一","style":"go","box":[130,204,13,20],"shape":"right"},
+{"role":"动作一","style":"verb","box":[145,186,48,54],"lines":["解法","一"]},
+{"role":"任务箭头一","style":"later","box":[195,204,13,20],"shape":"right"},
+{"role":"任务框一","style":"taskFrame","box":[203,172,500,84]},
+{"role":"任务一及交付物","style":"task","box":[211,186,346,57]},
+{"role":"策略甲一","style":"strategy","box":[569,178,130,34],"text":"关键策略 A"},
+{"role":"策略乙一","style":"strategy","box":[569,216,130,34],"text":"关键策略 B"},
+{"role":"节点一","style":"phase","box":[707,188,90,52]},
+{"role":"起点","style":"link1","box":[806,185,113,58]},
+{"role":"递进一","style":"later","box":[844,245,38,24],"shape":"down"},
+{"role":"问题二","style":"question","box":[25,267.5,104,68]},
+{"role":"解法箭头二","style":"go","box":[130,292.5,13,20],"shape":"right"},
+{"role":"动作二","style":"verb","box":[145,274.5,48,54],"lines":["解法","二"]},
+{"role":"任务箭头二","style":"later","box":[195,292.5,13,20],"shape":"right"},
+{"role":"任务框二","style":"taskFrame","box":[203,260.5,500,84]},
+{"role":"任务二及交付物","style":"task","box":[211,274.5,346,57]},
+{"role":"策略甲二","style":"strategy","box":[569,266.5,130,34],"text":"关键策略 A"},
+{"role":"策略乙二","style":"strategy","box":[569,304.5,130,34],"text":"关键策略 B"},
+{"role":"节点二","style":"phase","box":[707,276.5,90,52]},
+{"role":"中间产出","style":"link2","box":[806,273.5,113,58]},
+{"role":"递进二","style":"later","box":[844,333.5,38,24],"shape":"down"},
+{"role":"问题三","style":"question","box":[25,356,104,68]},
+{"role":"解法箭头三","style":"go","box":[130,381,13,20],"shape":"right"},
+{"role":"动作三","style":"verb","box":[145,363,48,54],"lines":["解法","三"]},
+{"role":"任务箭头三","style":"later","box":[195,381,13,20],"shape":"right"},
+{"role":"任务框三","style":"taskFrame","box":[203,349,500,84]},
+{"role":"任务三及交付物","style":"task","box":[211,363,346,57]},
+{"role":"策略甲三","style":"strategy","box":[569,355,130,34],"text":"关键策略 A"},
+{"role":"策略乙三","style":"strategy","box":[569,393,130,34],"text":"关键策略 B"},
+{"role":"节点三","style":"phase","box":[707,365,90,52]},
+{"role":"最终目标","style":"link2","box":[806,362,113,58]},
+{"role":"收束章","style":"toprow","box":[23,444,904,24]}]},"I":{"title":"输入输出","pages":"12","section":4,"note":"一条题带和一句说明之后，左栏上下两个实例，右栏展示一份完整输出。","focus":"目标输出","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[489.8,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"输入和输出之间的关键改变","style":"bar","box":[40.8,69.8,878.4,49.9]},
+{"role":"比较前提与转换规则","style":"short","box":[50,128,862,44]},
+{"role":"输入示例一","style":"photo","box":[33,181,335,150],"shape":"image","fit":"contain"},
+{"role":"输入示例二","style":"photo","box":[33,347,335,177],"shape":"image","fit":"contain"},
+{"role":"目标输出","style":"photo","box":[472,181,423,343],"shape":"image","fit":"contain"}]},"J":{"title":"双图详解","pages":"13","section":4,"note":"两张等大的样本居左，右边只解释图中能指认的关键字段。","focus":"逐项说明","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[489.8,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"实例解读","style":"bar","box":[40.8,69.8,878.4,49.9]},
+{"role":"原始样本","style":"photo","box":[21,221,153,153],"shape":"image","fit":"contain"},
+{"role":"处理结果","style":"photo","box":[187,221,153,153],"shape":"image","fit":"contain"},
+{"role":"逐项说明","style":"explain","box":[353,156,578,364],"lines":["输入特征","处理依据","输出变化","解释范围"]}]},"K":{"title":"单图与结论","pages":"14","section":4,"note":"表格与上下两条分开排。底栏总结这个案例能支持的判断。","focus":"本例支持的判断","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[489.8,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"边界案例","style":"bar","box":[40.8,69.8,878.4,49.9]},
+{"role":"边界样本","style":"photo","box":[14,156,272,268],"shape":"image","fit":"contain"},
+{"role":"逐项对照表","style":"detail","box":[297,132,634,327],"shape":"table","lines":["观察项一","观察项二","观察项三","条件限制"]},
+{"role":"本例支持的判断","style":"action","box":[20,468,929,39]}]},"L":{"title":"方法主图","pages":"16","section":5,"note":"两三行文字交代关键机制，主图保留输入、关键动作和输出。","focus":"方法主图","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[631.3,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"方法与关键机制","style":"bar","box":[21.1,72.4,918.9,49.9]},
+{"role":"机制说明","style":"short","box":[28,130,901,54]},
+{"role":"方法主图","style":"photo","box":[146,192,668,333],"shape":"image","fit":"contain"}]},"M":{"title":"总体图与分表","pages":"17","section":5,"note":"左图读方向，右表查数值。没有数据时改放验证设计，所有结果位都写成拟比较的内容。","focus":"总体比较图","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[631.3,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"实验结果或验证设计","style":"bar","box":[21.1,72.4,918.9,49.9]},
+{"role":"总体比较图","style":"photo","box":[12,130,444,395],"shape":"image","fit":"contain"},
+{"role":"指标表一","style":"table","box":[537,130,332,135],"shape":"table"},
+{"role":"指标表二","style":"table","box":[551,272,294,141],"shape":"table"},
+{"role":"指标表三","style":"table","box":[513,421,369,104],"shape":"table"}]},"N":{"title":"趋势与实例","pages":"19","section":6,"note":"左侧大图提供选题依据，右侧单例帮助评委理解研究方向。","focus":"演进图","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[772.8,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"选择该方向的依据","style":"bar","box":[21.1,72.4,918.9,49.9]},
+{"role":"演进图","style":"photo","box":[37,131,637,394],"shape":"image","fit":"contain"},
+{"role":"代表实例","style":"photo","box":[686,218,262,188],"shape":"image","fit":"contain"}]},"O":{"title":"条件与样本","pages":"20","section":6,"note":"上方三条短句与下方三组样本对应。用方、横、竖三种图幅容纳原始证据。","focus":"现场样本","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[772.8,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"条件一与可见后果","style":"cond","box":[47,82,585,30]},
+{"role":"条件二与可见后果","style":"cond","box":[47,114,585,30]},
+{"role":"条件三与可见后果","style":"cond","box":[47,146,585,30]},
+{"role":"样本 1","style":"photo","box":[53,200,113,107],"shape":"image","fit":"contain"},
+{"role":"样本 2","style":"photo","box":[168,200,113,107],"shape":"image","fit":"contain"},
+{"role":"样本 3","style":"photo","box":[53,309,113,107],"shape":"image","fit":"contain"},
+{"role":"样本 4","style":"photo","box":[168,309,113,107],"shape":"image","fit":"contain"},
+{"role":"流程或横向例证","style":"photo","box":[297,205,316,191],"shape":"image","fit":"contain"},
+{"role":"现场样本","style":"photo","box":[649,165,292,352],"shape":"image","fit":"contain"}]},"P":{"title":"前后对照","pages":"21","section":6,"note":"同条件并置两种做法。用白底深红大字写一个判断，或写计划检验的问题。","focus":"关键判断或待验证问题","parts":[{"role":"页顶蓝线","style":"blue","box":[0,0,960,5.67]},
+{"role":"左上斜角","style":"blue","box":[0,4.6,90.7,56],"shape":"corner","bottomWidth":50.3},
+{"role":"校徽","style":"mark","box":[17.5,8.9,41.6,41.7],"shape":"ellipse"},
+{"role":"研究背景","style":"nav","box":[65.3,10.3,170.1,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[206.8,10.3,170.1,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[348.3,10.3,170.1,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[489.8,10.3,170.1,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[631.3,10.3,170.1,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":false},
+{"role":"研究内容 III","style":"nav","box":[772.8,10.3,170.1,48.2],"shape":"tab","slot":6,"slant":31,"flatRight":true},
+{"role":"当前章金边","style":"gold","box":[772.8,10.3,42,48.2],"shape":"stripe","slant":31},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"对照做法","style":"photo","box":[20,130,453,252],"shape":"image","fit":"contain"},
+{"role":"新做法","style":"photo","box":[486,80,434,326],"shape":"image","fit":"contain"},
+{"role":"关键判断或待验证问题","style":"takeaway","box":[20,453,924,70]}]},"Q":{"title":"收尾与提问","pages":"22","section":0,"note":"封面照片浅化，白色弧面承接徽标。日期留足两侧空隙。","focus":"收尾语","parts":[{"role":"与封面相同的校园图","style":"sky","box":[0,0,960,540],"shape":"image","fit":"cover","labelY":0.21},
+{"role":"白色浅化层","style":"faded","box":[0,0,960,540]},
+{"role":"白色弧面","style":"white","box":[0,252,960,288],"shape":"arc","edgeDrop":58},
+{"role":"校徽","style":"seal","box":[436,201,88,88],"shape":"ellipse"},
+{"role":"收尾语","style":"finish","box":[196,323,568,65],"text":"敬请批评指正"},
+{"role":"日期左线","style":"dateLine","box":[40,417,318,1.5]},
+{"role":"日期右线","style":"dateLine","box":[602,417,318,1.5]},
+{"role":"答辩日期","style":"date","box":[364,397,232,40]},
+{"role":"汇报人","style":"person","box":[67,447,826,48]},
+{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]}]}},"twoTasks":{"tabs":[{"role":"研究背景","style":"nav","box":[65.3,10.3,198.4,48.2],"shape":"tab","slot":1,"slant":31,"flatRight":false},
+{"role":"研究现状","style":"nav","box":[235.1,10.3,198.4,48.2],"shape":"tab","slot":2,"slant":31,"flatRight":false},
+{"role":"研究路线","style":"nav","box":[404.9,10.3,198.4,48.2],"shape":"tab","slot":3,"slant":31,"flatRight":false},
+{"role":"研究内容 I","style":"nav","box":[574.7,10.3,198.4,48.2],"shape":"tab","slot":4,"slant":31,"flatRight":false},
+{"role":"研究内容 II","style":"nav","box":[744.5,10.3,198.4,48.2],"shape":"tab","slot":5,"slant":31,"flatRight":true}],"B":[{"role":"页底蓝线","style":"blue","box":[0,534.33,960,5.67]},
+{"role":"竖幅校园图","style":"sky","box":[0,0,386,540],"shape":"image","fit":"cover","text":""},
+{"role":"蓝色渐变蒙版","style":"tocOverlay","box":[0,0,386,540],"text":""},
+{"role":"上下开口白框","style":"white","box":[100,125,200,253],"shape":"brackets"},
+{"role":"半透明横带","style":"tocFilm","box":[28,195,345,94]},
+{"role":"目录大字","style":"tocZh","box":[110,198,181,95],"text":"目录"},
+{"role":"英文短线","style":"white","box":[125,300,150,1.3]},
+{"role":"英文小字","style":"tocEn","box":[118,305,164,32],"text":"CONTENTS"},
+{"role":"单位标志","style":"org","box":[778,19,163,60]},
+{"role":"第1行边框","style":"tocFrame","box":[467,120.5,349,53.6]},
+{"role":"Part 01","style":"tocPart","box":[473,124.5,134,45]},
+{"role":"研究背景","style":"tocText","box":[612,124.5,198,45]},
+{"role":"第1行底线","style":"tocBase","box":[467,172.5,349,1.75]},
+{"role":"第2行边框","style":"tocFrame","box":[467,186.5,349,53.6]},
+{"role":"Part 02","style":"tocPart","box":[473,190.5,134,45]},
+{"role":"研究现状","style":"tocText","box":[612,190.5,198,45]},
+{"role":"第2行底线","style":"tocBase","box":[467,238.5,349,1.75]},
+{"role":"第3行边框","style":"tocFrame","box":[467,252.5,349,53.6]},
+{"role":"Part 03","style":"tocPart","box":[473,256.5,134,45]},
+{"role":"研究路线","style":"tocText","box":[612,256.5,198,45]},
+{"role":"第3行底线","style":"tocBase","box":[467,304.5,349,1.75]},
+{"role":"第4行边框","style":"tocFrame","box":[467,318.5,349,53.6]},
+{"role":"Part 04","style":"tocPart","box":[473,322.5,134,45]},
+{"role":"第一项研究","style":"tocText","box":[612,322.5,198,45]},
+{"role":"第4行底线","style":"tocBase","box":[467,370.5,349,1.75]},
+{"role":"第5行边框","style":"tocFrame","box":[467,384.5,349,53.6]},
+{"role":"Part 05","style":"tocPart","box":[473,388.5,134,45]},
+{"role":"第二项研究","style":"tocText","box":[612,388.5,198,45]},
+{"role":"第5行底线","style":"tocBase","box":[467,436.5,349,1.75]},
+{"role":"可选题字","style":"writing","box":[790,478,160,48]}],"H":[{"role":"引入章","style":"toprow","box":[23,112,904,24]},
+{"role":"问题与解法","style":"th","box":[25,139,172,25.5]},
+{"role":"研究内容与关键策略","style":"th","box":[202,139,497,25.5]},
+{"role":"进度","style":"thTime","box":[704,139,94,25.5]},
+{"role":"章节关系","style":"th","box":[802,139,125,25.5]},
+{"role":"问题一","style":"question","box":[25,206,104,68]},
+{"role":"解法箭头一","style":"go","box":[130,231,13,20],"shape":"right"},
+{"role":"动作一","style":"verb","box":[145,213,48,54],"lines":["解法","一"]},
+{"role":"任务箭头一","style":"later","box":[195,231,13,20],"shape":"right"},
+{"role":"任务框一","style":"taskFrame","box":[203,199,500,84]},
+{"role":"任务一及交付物","style":"task","box":[211,213,346,57]},
+{"role":"策略甲一","style":"strategy","box":[569,205,130,34],"text":"关键策略 A"},
+{"role":"策略乙一","style":"strategy","box":[569,243,130,34],"text":"关键策略 B"},
+{"role":"节点一","style":"phase","box":[707,215,90,52]},
+{"role":"起点","style":"link1","box":[806,212,113,58]},
+{"role":"递进一","style":"later","box":[844,272,38,58.5],"shape":"down"},
+{"role":"问题二","style":"question","box":[25,329.0,104,68]},
+{"role":"解法箭头二","style":"go","box":[130,354.0,13,20],"shape":"right"},
+{"role":"动作二","style":"verb","box":[145,336.0,48,54],"lines":["解法","二"]},
+{"role":"任务箭头二","style":"later","box":[195,354.0,13,20],"shape":"right"},
+{"role":"任务框二","style":"taskFrame","box":[203,322.0,500,84]},
+{"role":"任务二及交付物","style":"task","box":[211,336.0,346,57]},
+{"role":"策略甲二","style":"strategy","box":[569,328.0,130,34],"text":"关键策略 A"},
+{"role":"策略乙二","style":"strategy","box":[569,366.0,130,34],"text":"关键策略 B"},
+{"role":"节点二","style":"phase","box":[707,338.0,90,52]},
+{"role":"最终目标","style":"link2","box":[806,335.0,113,58]},
+{"role":"收束章","style":"toprow","box":[23,444,904,24]}]}}</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),blueprints=JSON.parse($('#blueprints').textContent);
+const {layouts,styles}=blueprints,keys=Object.keys(layouts),sv=$('#stage');
+const sectionTitles=['背景','现状','路线','内容 I','内容 II','内容 III'];
+const groups={A:'开场与定位',D:'背景、现状与路线',I:'方法与验证',Q:'收束'};
+let id='A',parts=[],pick=0,section=1;
+const two=()=>$('#tasks').value==='2';
+function layerList(key){
+ const l=layouts[key],v=blueprints.twoTasks;
+ if(!two())return l.parts;
+ if(key==='B')return v.B;
+ if(!l.section)return l.parts;
+ const after=l.parts.findIndex(p=>p.style==='gold');
+ return [...l.parts.slice(0,l.parts.findIndex(p=>p.slot)),...v.tabs,...l.parts.slice(after,after+2),...(key==='H'?v.H:l.parts.slice(after+2))];
+}
+for(const key of keys){
+ if(groups[key])$('nav').insertAdjacentHTML('beforeend','<small>'+groups[key]+'</small>');
+ let a=document.createElement('button');a.innerHTML='<b>'+key+'</b>'+layouts[key].title;a.dataset.key=key;a.onclick=()=>go(key);$('nav').appendChild(a);
+ $('#choose').add(new Option(key+' '+layouts[key].title,key));
+}
+sectionTitles.forEach((s,i)=>$('#chapter').add(new Option('0'+(i+1)+' '+s,i+1)));
+const num=v=>Math.round(v*100)/100;
+function go(key){
+ id=layouts[key]?key:'A';const l=layouts[id];section=Math.min(l.section||1,two()?5:6);
+ $('#tasks').hidden=id==='A'||id==='Q';
+ $('#chapter').options[5].disabled=two();$('#chapter').options[5].hidden=two();
+ $('h1').innerHTML='<b>'+id+'</b>'+l.title;
+ $('#pages').textContent='原稿第 '+l.pages+' 页';$('#note').textContent=(two()&&id!=='A'&&id!=='Q'?'两项研究适配版。':'')+l.note.replace('六条底线',two()?'五条底线':'六条底线');
+ $('#choose').value=id;
+ $('#chapter').hidden=!l.section&&id!='C';$('#chapter').value=section;
+ $('#lines').hidden=id!='C';
+ document.querySelectorAll('nav button').forEach(a=>{a.classList.toggle('active',a.dataset.key===id);a.setAttribute('aria-pressed',a.dataset.key===id)});
+ pick=layerList(id).findIndex(p=>p.role===l.focus);
+ draw();if(location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch{}}
+}
+function prepare(o){
+ let e={...o,box:[...o.box]};
+ if(e.slot){
+  if(e.flatRight)e.box[2]=num(954.5-e.box[0]);
+  if(e.slot===section){e.style='current';e.box[0]=num(e.box[0]+11);e.box[2]=num(e.box[2]-11)}
+ }
+ if(e.style==='gold')e.box[0]=num(65.3+(section-1)*(two()?169.8:141.5));
+ if(id==='C'){
+  if(e.style==='chapNumber')e.text='0'+section;
+  if(e.style==='chapTitle')e.text=section<=3?['研究背景','研究现状','研究路线'][section-1]:'第'+'一二三'[section-4]+'项研究';
+  if($('#lines').value==='2'&&e.twoBox){e.box=e.twoBox;if(e.twoLines)e.lines=e.twoLines}
+ }
+ return e
+}
+function paint(e,j){
+ const [x,y,w,h]=e.box, s=styles[e.style], type=e.shape||'rect',c=w/2,d=h/2;
+ const a=e.slant||31;
+ let fill=s.fill||'none',g='<g data-i="'+j+'" transform="translate('+x+' '+y+')"><title>'+e.role+'</title>';
+ if(s.gradient||s.opacityStops){
+  const stops=s.gradient?[[0,1,s.gradient[0]],[1,1,s.gradient[1]]]:s.opacityStops;
+  g+='<defs><linearGradient id="grad'+j+'" '+(s.gradient?'x2="0" y2="1"':'x2="1" y2="0"')+'>'+stops.map(t=>'<stop offset="'+t[0]+'" stop-color="'+(t[2]||s.fill)+'" stop-opacity="'+t[1]+'"/>').join('')+'</linearGradient></defs>';
+  fill='url(#grad'+j+')'
+ }
+ if(!s.fill&&s.pt)fill='transparent';
+ const attrs=' fill="'+fill+'" stroke="'+(s.stroke||'none')+'" stroke-width="'+(s.line||0)+'" opacity="'+(s.opacity||1)+'" '+(s.dash?'stroke-dasharray="6 4" ':'')+(s.shadow?'filter="url(#shadow)" ':'');
+ const rect='<rect width="'+w+'" height="'+h+'" rx="'+(s.radius||0)+'"'+attrs+'/>';
+ const poly=points=>'<polygon points="'+points+'"'+attrs+'/>',pt=(x,y)=>x+','+y+' ';
+ if(type==='diamond')g+=poly(pt(c,0)+pt(w,d)+pt(c,h)+pt(0,d));
+ else if(type==='ellipse')g+='<ellipse cx="'+c+'" cy="'+d+'" rx="'+c+'" ry="'+d+'"'+attrs+'/>';
+ else if(type==='tab'||type==='stripe')g+=poly(pt(a,0)+pt(w,0)+pt(e.flatRight?w:w-a,h)+pt(0,h));
+ else if(type==='corner')g+=poly(pt(0,0)+pt(w,0)+pt(e.bottomWidth,h)+pt(0,h));
+ else if(type==='down')g+=poly(pt(w*.24,0)+pt(w*.76,0)+pt(w*.76,d)+pt(w,d)+pt(c,h)+pt(0,d)+pt(w*.24,d));
+ else if(type==='right')g+=poly(pt(0,h*.27)+pt(c,h*.27)+pt(c,0)+pt(w,d)+pt(c,h)+pt(c,h*.73)+pt(0,h*.73));
+ else if(type==='arc')g+='<path d="M0 58 Q'+c+' -58 '+w+' 58 V'+h+' H0 Z" '+attrs+'/>';
+ else if(type==='brackets')g+='<path d="M0 56 V0 H'+w+' V56 M0 '+(h-56)+' V'+h+' H'+w+' V'+(h-56)+'" fill="none" stroke="white" stroke-width="4"/>';
+ else if(type==='rule')g+=rect+'<circle cy="'+d+'" r="3.6" fill="'+fill+'"/><circle cx="'+w+'" cy="'+d+'" r="3.6" fill="'+fill+'"/>';
+ else g+=rect;
+ if(type==='image'&&e.style!=='sky'){
+  g+='<path d="M3 3 L'+(w-3)+' '+(h-3)+' M3 '+(h-3)+' L'+(w-3)+' 3" stroke="#cadcf1" fill="none"/>';
+ }
+ if(type==='table'&&!e.lines)for(let r=1;r<6;r++)if(r!==3)g+='<path d="M8 '+h*r/6+'h'+(w-16)+'" stroke="#c3d1df"/>';
+ if(s.pt){
+  const lines=e.lines||[e.text===undefined?e.role:e.text];
+  if(type==='image'&&e.style==='photo')g+='<rect x="2" y="'+(d-15)+'" width="'+(w-4)+'" height="30" fill="'+s.fill+'"/>';
+  const left=s.align==='left',font=s.font+','+(s.font==='楷体'?'Kaiti SC,STKaiti,serif':s.font==='宋体'?'Songti SC,serif':'PingFang SC,sans-serif');
+  const lineH=e.style==='chapTitle'?59:Math.min(h/lines.length,s.pt*(lines.length===1?1:Math.min(s.leading||1.23,1.5)));
+  lines.forEach((line,n)=>{
+   let label=(s.bullet?s.bullet+'  ':'')+line;
+   if(e.style==='tocPart')label='Part <tspan font-weight="800" font-family="Bahnschrift Light, Arial, sans-serif">'+line.slice(-2)+'</tspan>';
+   const y0=(e.labelY||.5)*h+(n-(lines.length-1)/2)*lineH;
+   g+='<text x="'+(left?(s.leftInset||5):c)+'" y="'+y0+'" dy=".35em" text-anchor="'+(left?'start':'middle')+'" font-family="'+font+'" font-weight="'+(s.bold?700:400)+'" font-size="'+s.pt+'" fill="'+s.color+'">'+label+'</text>'
+  })
+ }
+ return g+'</g>'
+}
+function draw(){
+ parts=layerList(id).map(prepare);
+ sv.innerHTML='<defs><pattern id="gridlines" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#1e4d80" stroke-opacity=".34" stroke-width=".9"/></pattern><filter id="shadow" x="-8%" y="-30%" width="116%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity=".28"/></filter></defs>'+parts.map(paint).join('')+($('#grid').checked?'<rect width="960" height="540" fill="url(#gridlines)" pointer-events="none"/>':'')+'<rect class="hover" visibility="hidden"/><rect class="focus"/>';
+ const list=$('#layers');list.innerHTML='';
+ parts.forEach((p,i)=>{let b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+p.role;b.onclick=()=>select(i);b.onmouseenter=()=>outline(i,'.hover');b.onmouseleave=()=>hide();list.appendChild(b)});
+ $('#count').textContent=parts.length+' 层';select(pick,true)
+}
+function outline(i,key){
+ const r=$(key),[x,y,w,h]=parts[i].box;
+ Object.entries({x:x+1,y:y+1,width:Math.max(1,w-2),height:Math.max(1,h-2),visibility:'visible'}).forEach(([a,v])=>r.setAttribute(a,v))
+}
+function hide(){$('.hover').setAttribute('visibility','hidden')}
+function select(i,scroll=false){
+ pick=i;hide();outline(i,'.focus');
+ const el=parts[i],s=styles[el.style],u=$('#unit').value,k={pt:1,cm:2.54/72,px:4/3}[u];
+ const f=v=>num(v*k);
+ $('#picked').textContent=el.role;
+ $('.params').innerHTML=el.box.map((v,t)=>'<div class="param"><small>'+['左距','上距','宽度','高度'][t]+'</small><strong>'+f(v)+'</strong></div>').join('');
+ $('#dimensions').textContent=f(960)+' × '+f(540)+' '+u+'　·　左上角为原点';
+ const chip=c=>'<span class="chip" style="background:'+c+'"></span>'+c;let details=[];
+ if(s.pt&&el.shape!=='image'&&(el.shape!=='table'||el.lines)&&el.text!==''){
+  details.push(s.font+(s.bold?' 粗体':'')+'　'+s.pt+' pt');if(s.latin)details.push('西文 '+s.latin);
+  if(s.numberFont)details.push('数字 '+s.numberFont+' 粗体');
+  details.push('文字 '+chip(s.color)+(s.align==='left'?' 左齐':' 居中'));
+  if(s.leading)details.push('行距 '+s.leading+' 倍');
+ }
+ if(s.gradient)details.push('渐变 '+s.gradient.map(chip).join(' 至 '));
+ else if(s.fill&&el.shape!=='image')details.push('填充 '+chip(s.fill));
+ if(s.stroke)details.push((s.dash?'虚线 ':'描边 ')+chip(s.stroke)+' '+s.line+' pt');
+ if(s.opacity)details.push('不透明度 '+num(s.opacity*100)+'%');
+ if(s.opacityStops)details.push('蒙版不透明度 100%、62%、98%');
+ if(el.fit)details.push(el.fit==='cover'?'背景图等比铺满':'证据图片等比完整显示');
+ if(el.shape==='image'||el.shape==='table')details.push('图框与示意标签仅供定位');
+ if(el.slot)details.push('左侧斜切 '+el.slant+' pt');
+ $('.spec').innerHTML=details.join('<br>');
+ const list=$('#layers');Array.from(list.children).forEach((b,k)=>{b.classList.toggle('active',k===i);b.setAttribute('aria-pressed',k===i)});
+ const b=list.children[i];if(scroll)list.scrollTop=b.offsetTop-list.firstChild.offsetTop-60
+}
+sv.addEventListener('click',e=>{const g=e.target.closest('g[data-i]');if(g)select(+g.dataset.i,true)});
+sv.addEventListener('pointermove',e=>{const g=e.target.closest('g[data-i]');if(g&&+g.dataset.i!==pick)outline(+g.dataset.i,'.hover');else hide()});
+sv.addEventListener('pointerleave',hide);
+$('#tasks').onchange=()=>go(id);
+$('#chapter').onchange=e=>{section=+e.target.value;draw()};
+$('#grid').onchange=$('#lines').onchange=draw;$('#unit').onchange=()=>select(pick);
+$('#choose').onchange=e=>go(e.target.value);
+const move=step=>go(keys[(keys.indexOf(id)+keys.length+step)%keys.length]);
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));go(location.hash.slice(1));
+</script>
+</html>

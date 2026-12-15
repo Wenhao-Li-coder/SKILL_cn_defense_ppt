@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文开题答辩 PPT"
+  short_description: "复用蓝白校园风版式与字体，按问题、路线、验证组织开题答辩"
+  default_prompt: "请用 $cn-defense-ppt 根据我提供的材料制作开题答辩 PPT，沿用蓝白六段导航，逐项对齐研究问题、方法和验证。"
